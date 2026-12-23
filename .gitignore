@@ -36,6 +36,12 @@ dist/
 nbdist/
 .nb-gradle/
 
+# 本地配置
+application-local.yml
+application-local.properties
+*.env
+.env.local
+
 ######################################################################
 # Others
 *.log
