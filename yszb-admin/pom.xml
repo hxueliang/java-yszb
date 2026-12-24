@@ -54,6 +54,11 @@
             <artifactId>yszb-generator</artifactId>
         </dependency>
 
+        <!-- 护理平台模块-->
+        <dependency>
+            <groupId>com.yszb</groupId>
+            <artifactId>yszb-nursing-platform</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

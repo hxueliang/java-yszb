@@ -170,6 +170,12 @@
                 <version>${yszb.version}</version>
             </dependency>
 
+            <!-- 管理 yxzb-nursing-platform 版本 -->
+            <dependency>
+                <groupId>com.yszb</groupId>
+                <artifactId>yszb-nursing-platform</artifactId>
+                <version>${yszb.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -180,6 +186,7 @@
         <module>yszb-quartz</module>
         <module>yszb-generator</module>
         <module>yszb-common</module>
+        <module>yszb-nursing-platform</module>
     </modules>
     <packaging>pom</packaging>
 
