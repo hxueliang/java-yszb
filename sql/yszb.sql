@@ -44,3 +44,102 @@ values('护理项目删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0', 'nur
 
 insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
 values('护理项目导出', @parentId, '5',  '#', '', 1, 0, 'F', '0', '0', 'nursing:project:export',       '#', 'admin', sysdate(), '', null, '');
+
+
+CREATE TABLE `nursing_plan`
+(
+    `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
+    `sort_no` int DEFAULT NULL COMMENT '排序号',
+    `plan_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '名称',
+    `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态 0禁用 1启用',
+    `create_time` datetime NOT NULL COMMENT '创建时间',
+    `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+    `create_by` bigint DEFAULT NULL COMMENT '创建人id',
+    `update_by` bigint DEFAULT NULL COMMENT '更新人id',
+    `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+    PRIMARY KEY (`id`) USING BTREE,
+    UNIQUE KEY `plan_name` (`plan_name`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=175 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='护理计划表';
+
+CREATE TABLE `nursing_project_plan`
+(
+    `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
+    `plan_id` bigint NOT NULL COMMENT '计划id',
+    `project_id` bigint NOT NULL COMMENT '项目id',
+    `execute_time` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '计划执行时间',
+    `execute_cycle` int NOT NULL COMMENT '执行周期 0 天 1 周 2月',
+    `execute_frequency` int NOT NULL COMMENT '执行频次',
+    `create_time` datetime NOT NULL COMMENT '创建时间',
+    `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+    `create_by` bigint DEFAULT NULL COMMENT '创建人id',
+    `update_by` bigint DEFAULT NULL COMMENT '更新人id',
+    `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+    PRIMARY KEY (`id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=1859 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='护理计划和项目关联表';
+
+
+CREATE TABLE `nursing_level`
+(
+     `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+     `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '等级名称',
+     `plan_id` bigint NOT NULL COMMENT '护理计划ID',
+     `fee` decimal(10,2) NOT NULL COMMENT '护理费用',
+     `status` tinyint(1) NOT NULL DEFAULT '1' COMMENT '状态（0：禁用，1：启用）',
+     `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '等级说明',
+     `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+     `create_by` bigint DEFAULT NULL COMMENT '创建人id',
+     `update_by` bigint DEFAULT NULL COMMENT '更新人id',
+     `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+     `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+     PRIMARY KEY (`id`) USING BTREE,
+     UNIQUE KEY `name` (`name`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='护理等级表';
+
+
+-- 菜单 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('护理计划', '2000', '1', 'plan', 'nursing/plan/index', 1, 0, 'C', '0', '0', 'nursing:plan:list', '#', 'admin', sysdate(), '', null, '护理计划菜单');
+
+-- 按钮父菜单ID
+SELECT @parentId := LAST_INSERT_ID();
+
+-- 按钮 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('护理计划查询', @parentId, '1',  '#', '', 1, 0, 'F', '0', '0', 'nursing:plan:query',        '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('护理计划新增', @parentId, '2',  '#', '', 1, 0, 'F', '0', '0', 'nursing:plan:add',          '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('护理计划修改', @parentId, '3',  '#', '', 1, 0, 'F', '0', '0', 'nursing:plan:edit',         '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('护理计划删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0', 'nursing:plan:remove',       '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('护理计划导出', @parentId, '5',  '#', '', 1, 0, 'F', '0', '0', 'nursing:plan:export',       '#', 'admin', sysdate(), '', null, '');
+
+
+-- 菜单 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('护理等级', '2000', '1', 'level', 'nursing/level/index', 1, 0, 'C', '0', '0', 'nursing:level:list', '#', 'admin', sysdate(), '', null, '护理等级菜单');
+
+-- 按钮父菜单ID
+SELECT @parentId := LAST_INSERT_ID();
+
+-- 按钮 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('护理等级查询', @parentId, '1',  '#', '', 1, 0, 'F', '0', '0', 'nursing:level:query',        '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('护理等级新增', @parentId, '2',  '#', '', 1, 0, 'F', '0', '0', 'nursing:level:add',          '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('护理等级修改', @parentId, '3',  '#', '', 1, 0, 'F', '0', '0', 'nursing:level:edit',         '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('护理等级删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0', 'nursing:level:remove',       '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('护理等级导出', @parentId, '5',  '#', '', 1, 0, 'F', '0', '0', 'nursing:level:export',       '#', 'admin', sysdate(), '', null, '');
+
