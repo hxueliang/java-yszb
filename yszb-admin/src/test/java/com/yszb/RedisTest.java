@@ -104,4 +104,16 @@ public class RedisTest {
         Student stu = (Student) redisTemplate.opsForValue().get("hxlObj");
         System.out.println(stu); // Student{name='null', age=0, sex='null'} 为什么属性值不对
     }
+
+    @Test
+    public void testGenericDelete() {
+        // 通用删除
+        redisTemplate.delete("hxlObj");
+    }
+
+    @Test
+    public void testGenericExpire() {
+        // 通用过期
+        redisTemplate.expire("score", 30, TimeUnit.SECONDS);
+    }
 }
