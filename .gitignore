@@ -51,3 +51,6 @@ application-local.properties
 !*/build/*.java
 !*/build/*.html
 !*/build/*.xml
+
+!yszb-admin/src/test
+!yszb-admin/src/test/**

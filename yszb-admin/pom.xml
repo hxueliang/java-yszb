@@ -59,6 +59,13 @@
             <groupId>com.yszb</groupId>
             <artifactId>yszb-nursing-platform</artifactId>
         </dependency>
+
+        <!-- 导入 junit 起步依赖 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
