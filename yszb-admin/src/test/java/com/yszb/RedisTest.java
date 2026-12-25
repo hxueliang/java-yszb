@@ -92,4 +92,16 @@ public class RedisTest {
         System.out.println(range);
         System.out.println(reverseRange);
     }
+
+    @Test
+    public void testSetObjectType() {
+        Student stu = new Student("hxl", 18, "男");
+        redisTemplate.opsForValue().set("hxlObj", stu);
+    }
+
+    @Test
+    public void testGetObjectType() {
+        Student stu = (Student) redisTemplate.opsForValue().get("hxlObj");
+        System.out.println(stu); // Student{name='null', age=0, sex='null'} 为什么属性值不对
+    }
 }
