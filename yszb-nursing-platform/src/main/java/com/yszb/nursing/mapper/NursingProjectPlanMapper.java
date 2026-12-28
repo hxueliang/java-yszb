@@ -58,4 +58,6 @@ public interface NursingProjectPlanMapper
      * @return 结果
      */
     public int deleteNursingProjectPlanByIds(Long[] ids);
+
+    int addList(List<NursingProjectPlan> projectPlans);
 }

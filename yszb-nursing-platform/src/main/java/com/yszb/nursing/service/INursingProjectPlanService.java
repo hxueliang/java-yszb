@@ -58,4 +58,6 @@ public interface INursingProjectPlanService
      * @return 结果
      */
     public int deleteNursingProjectPlanById(Long id);
+
+    public int addList(List<NursingProjectPlan> projectPlans);
 }

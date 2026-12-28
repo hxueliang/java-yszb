@@ -93,4 +93,21 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{id}
         </foreach>
     </delete>
+
+    <insert id="addList">
+        insert into nursing_project_plan values
+        <foreach collection="projectPlans" item="pp" separator=",">
+            (null,
+            #{pp.planId},
+            #{pp.projectId},
+            #{pp.executeTime},
+            #{pp.executeCycle},
+            #{pp.executeFrequency},
+            #{pp.createTime},
+            #{pp.updateTime},
+            #{pp.createBy},
+            #{pp.updateBy},
+            #{pp.remark})
+        </foreach>
+    </insert>
 </mapper>

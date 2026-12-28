@@ -93,4 +93,9 @@ public class NursingProjectPlanServiceImpl implements INursingProjectPlanService
     {
         return nursingProjectPlanMapper.deleteNursingProjectPlanById(id);
     }
+
+    @Override
+    public int addList(List<NursingProjectPlan> projectPlans) {
+        return nursingProjectPlanMapper.addList(projectPlans);
+    }
 }

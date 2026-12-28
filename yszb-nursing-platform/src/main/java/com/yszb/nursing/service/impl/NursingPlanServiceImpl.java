@@ -1,7 +1,18 @@
 package com.yszb.nursing.service.impl;
 
+import java.security.Security;
 import java.util.List;
+
+import cn.hutool.core.bean.BeanDesc;
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
+import com.fasterxml.jackson.databind.jsonFormatVisitors.JsonArrayFormatVisitor;
 import com.yszb.common.utils.DateUtils;
+import com.yszb.common.utils.SecurityUtils;
+import com.yszb.nursing.controller.dto.NursingPlanDto;
+import com.yszb.nursing.domain.NursingProjectPlan;
+import com.yszb.nursing.mapper.NursingProjectPlanMapper;
+import com.yszb.nursing.service.INursingProjectPlanService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.yszb.nursing.mapper.NursingPlanMapper;
@@ -19,6 +30,9 @@ public class NursingPlanServiceImpl implements INursingPlanService
 {
     @Autowired
     private NursingPlanMapper nursingPlanMapper;
+
+    @Autowired
+    private INursingProjectPlanService nursingProjectPlanServiceImpl;
 
     /**
      * 查询护理计划
@@ -47,14 +61,44 @@ public class NursingPlanServiceImpl implements INursingPlanService
     /**
      * 新增护理计划
      * 
-     * @param nursingPlan 护理计划
+     * @param nursingPlanDto 护理计划
      * @return 结果
      */
     @Override
-    public int insertNursingPlan(NursingPlan nursingPlan)
+    public int insertNursingPlan(NursingPlanDto nursingPlanDto)
     {
-        nursingPlan.setCreateTime(DateUtils.getNowDate());
-        return nursingPlanMapper.insertNursingPlan(nursingPlan);
+        // 1.增加护理计划
+        NursingPlan plan = new NursingPlan();
+        BeanUtil.copyProperties(nursingPlanDto, plan);
+
+        Long userId = SecurityUtils.getUserId();
+
+        plan.setId(null);
+        plan.setCreateTime(DateUtils.getNowDate());
+        plan.setUpdateTime(DateUtils.getNowDate());
+        plan.setCreateBy(userId.toString());
+        plan.setUpdateBy(userId.toString());
+
+        int row = nursingPlanMapper.insertNursingPlan(plan);
+
+        // 2.增加护理计划与护理项目关系数据
+        List<NursingProjectPlan> projectPlans = nursingPlanDto.getProjectPlans();
+
+        if(CollUtil.isNotEmpty(projectPlans)){
+            projectPlans.stream().forEach(pp -> {
+                pp.setId(null);
+                pp.setPlanId(plan.getId()); // plan，insert完成，可以通过plan.getId()获取id
+                pp.setCreateTime(DateUtils.getNowDate());
+                pp.setUpdateTime(DateUtils.getNowDate());
+                pp.setCreateBy(userId.toString());
+                pp.setUpdateBy(userId.toString());
+            });
+
+            nursingProjectPlanServiceImpl.addList(projectPlans);
+        }
+
+        return row;
+
     }
 
     /**
