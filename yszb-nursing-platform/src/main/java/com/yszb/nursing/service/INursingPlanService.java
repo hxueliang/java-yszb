@@ -42,11 +42,12 @@ public interface INursingPlanService
 
     /**
      * 修改护理计划
-     * 
-     * @param nursingPlan 护理计划
+     *
+     * @param nursingPlanDto 护理计划
      * @return 结果
      */
-    public int updateNursingPlan(NursingPlan nursingPlan);
+    @Transactional(rollbackFor = Exception.class)
+    public int updateNursingPlan(NursingPlanDto nursingPlanDto);
 
     /**
      * 批量删除护理计划
@@ -54,6 +55,7 @@ public interface INursingPlanService
      * @param ids 需要删除的护理计划主键集合
      * @return 结果
      */
+    @Transactional(rollbackFor = Exception.class)
     public int deleteNursingPlanByIds(Long[] ids);
 
     /**

@@ -110,4 +110,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{pp.remark})
         </foreach>
     </insert>
+
+    <delete id="deleteByPlanIds">
+        delete from nursing_project_plan where plan_id in
+        <foreach item="planId" collection="array" open="(" separator="," close=")">
+            #{planId}
+        </foreach>
+    </delete>
 </mapper>

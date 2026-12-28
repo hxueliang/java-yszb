@@ -98,4 +98,15 @@ public class NursingProjectPlanServiceImpl implements INursingProjectPlanService
     public int addList(List<NursingProjectPlan> projectPlans) {
         return nursingProjectPlanMapper.addList(projectPlans);
     }
+
+    /**
+     * 根据计划id批量删除护理计划和项目关联
+     *
+     * @param planIds 计划id集合
+     * @return 结果
+     */
+    @Override
+    public int deleteByPlanIds(Long[] planIds) {
+        return nursingProjectPlanMapper.deleteByPlanIds(planIds);
+    }
 }

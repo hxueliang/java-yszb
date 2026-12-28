@@ -60,4 +60,12 @@ public interface INursingProjectPlanService
     public int deleteNursingProjectPlanById(Long id);
 
     public int addList(List<NursingProjectPlan> projectPlans);
+
+    /**
+     * 根据计划id批量删除护理计划和项目关联
+     *
+     * @param planIds 计划id集合
+     * @return 结果
+     */
+    public int deleteByPlanIds(Long[] planIds);
 }

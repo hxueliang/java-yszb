@@ -104,38 +104,68 @@ public class NursingPlanServiceImpl implements INursingPlanService
 
     /**
      * 修改护理计划
-     * 
-     * @param nursingPlan 护理计划
+     *
+     * @param nursingPlanDto 护理计划
      * @return 结果
      */
     @Override
-    public int updateNursingPlan(NursingPlan nursingPlan)
+    public int updateNursingPlan(NursingPlanDto nursingPlanDto)
     {
-        nursingPlan.setUpdateTime(DateUtils.getNowDate());
-        return nursingPlanMapper.updateNursingPlan(nursingPlan);
+        // 1.修改护理计划
+        NursingPlan plan = new NursingPlan();
+        BeanUtil.copyProperties(nursingPlanDto, plan);
+
+        Long userId = SecurityUtils.getUserId();
+        plan.setUpdateTime(DateUtils.getNowDate());
+        plan.setUpdateBy(userId.toString());
+
+        int row = nursingPlanMapper.updateNursingPlan(plan);
+
+        // 2.护理项目列表不为空时，删除中间表旧数据后重新插入
+        List<NursingProjectPlan> projectPlans = nursingPlanDto.getProjectPlans();
+        if (CollUtil.isNotEmpty(projectPlans)) {
+            Long planId = nursingPlanDto.getId().longValue();
+            nursingProjectPlanServiceImpl.deleteByPlanIds(new Long[]{planId});
+
+            projectPlans.forEach(pp -> {
+                pp.setId(null);
+                pp.setPlanId(planId);
+                pp.setCreateTime(DateUtils.getNowDate());
+                pp.setUpdateTime(DateUtils.getNowDate());
+                pp.setCreateBy(userId.toString());
+                pp.setUpdateBy(userId.toString());
+            });
+
+            nursingProjectPlanServiceImpl.addList(projectPlans);
+        }
+
+        return row;
     }
 
     /**
      * 批量删除护理计划
-     * 
+     *
      * @param ids 需要删除的护理计划主键
      * @return 结果
      */
     @Override
     public int deleteNursingPlanByIds(Long[] ids)
     {
+        // 先删除护理计划与项目关联数据，再删除护理计划
+        nursingProjectPlanServiceImpl.deleteByPlanIds(ids);
         return nursingPlanMapper.deleteNursingPlanByIds(ids);
     }
 
     /**
      * 删除护理计划信息
-     * 
+     *
      * @param id 护理计划主键
      * @return 结果
      */
     @Override
     public int deleteNursingPlanById(Long id)
     {
+        nursingProjectPlanServiceImpl.deleteByPlanIds(new Long[]{id});
         return nursingPlanMapper.deleteNursingPlanById(id);
     }
 }
