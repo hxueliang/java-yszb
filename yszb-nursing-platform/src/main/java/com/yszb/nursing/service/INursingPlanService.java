@@ -3,6 +3,7 @@ package com.yszb.nursing.service;
 import java.util.List;
 
 import com.yszb.nursing.controller.dto.NursingPlanDto;
+import com.yszb.nursing.controller.vo.NursingPlanVo;
 import com.yszb.nursing.domain.NursingPlan;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,7 +21,7 @@ public interface INursingPlanService
      * @param id 护理计划主键
      * @return 护理计划
      */
-    public NursingPlan selectNursingPlanById(Long id);
+    public NursingPlanVo selectNursingPlanById(Long id);
 
     /**
      * 查询护理计划列表

@@ -1,6 +1,8 @@
 package com.yszb.nursing.mapper;
 
 import java.util.List;
+
+import com.yszb.nursing.controller.vo.NursingPlanVo;
 import com.yszb.nursing.domain.NursingPlan;
 
 /**
@@ -58,4 +60,12 @@ public interface NursingPlanMapper
      * @return 结果
      */
     public int deleteNursingPlanByIds(Long[] ids);
+
+    /**
+     * 根据id查询护理计划
+     *
+     * @param id 护理计划主键
+     * @return 护理计划
+     */
+    public NursingPlanVo findById(Long id);
 }

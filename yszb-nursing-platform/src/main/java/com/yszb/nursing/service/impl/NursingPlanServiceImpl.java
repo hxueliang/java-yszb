@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.jsonFormatVisitors.JsonArrayFormatVisitor;
 import com.yszb.common.utils.DateUtils;
 import com.yszb.common.utils.SecurityUtils;
 import com.yszb.nursing.controller.dto.NursingPlanDto;
+import com.yszb.nursing.controller.vo.NursingPlanVo;
 import com.yszb.nursing.domain.NursingProjectPlan;
 import com.yszb.nursing.mapper.NursingProjectPlanMapper;
 import com.yszb.nursing.service.INursingProjectPlanService;
@@ -41,9 +42,9 @@ public class NursingPlanServiceImpl implements INursingPlanService
      * @return 护理计划
      */
     @Override
-    public NursingPlan selectNursingPlanById(Long id)
+    public NursingPlanVo selectNursingPlanById(Long id)
     {
-        return nursingPlanMapper.selectNursingPlanById(id);
+        return nursingPlanMapper.findById(id);
     }
 
     /**

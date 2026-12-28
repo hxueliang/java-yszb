@@ -34,6 +34,25 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where id = #{id}
     </select>
 
+    <resultMap id="plan_project_plan_rm" type="com.yszb.nursing.controller.vo.NursingPlanVo" autoMapping="true">
+        <id  property="id" column="id"></id>
+        <collection property="projectPlans" ofType="com.yszb.nursing.domain.NursingProjectPlan" autoMapping="true">
+            <id  property="id" column="npp_id"></id>
+            <result  property="createTime" column="npp_create_time"></result>
+            <result  property="createBy" column="npp_create_by"></result>
+        </collection>
+    </resultMap>
+    <select id="findById" resultMap="plan_project_plan_rm">
+        select
+            *,
+            nursing_project_plan.id as npp_id,
+            nursing_project_plan.create_time as npp_create_time,
+            nursing_project_plan.create_by as npp_create_by
+        from nursing_plan
+        left join nursing_project_plan on nursing_plan.id = nursing_project_plan.plan_id
+        where nursing_plan.id = #{id}
+    </select>
+
     <insert id="insertNursingPlan" parameterType="NursingPlan" useGeneratedKeys="true" keyProperty="id">
         insert into nursing_plan
         <trim prefix="(" suffix=")" suffixOverrides=",">
