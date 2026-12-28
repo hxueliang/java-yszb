@@ -1,6 +1,7 @@
 package com.yszb.nursing.service;
 
 import java.util.List;
+import com.yszb.nursing.controller.vo.NursingLevelVo;
 import com.yszb.nursing.domain.NursingLevel;
 
 /**
@@ -25,7 +26,7 @@ public interface INursingLevelService
      * @param nursingLevel 护理等级
      * @return 护理等级集合
      */
-    public List<NursingLevel> selectNursingLevelList(NursingLevel nursingLevel);
+    public List<NursingLevelVo> selectNursingLevelList(NursingLevel nursingLevel);
 
     /**
      * 新增护理等级

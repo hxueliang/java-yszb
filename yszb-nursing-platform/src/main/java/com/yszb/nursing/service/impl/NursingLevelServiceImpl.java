@@ -2,6 +2,8 @@ package com.yszb.nursing.service.impl;
 
 import java.util.List;
 import com.yszb.common.utils.DateUtils;
+import com.yszb.common.utils.SecurityUtils;
+import com.yszb.nursing.controller.vo.NursingLevelVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.yszb.nursing.mapper.NursingLevelMapper;
@@ -39,34 +41,41 @@ public class NursingLevelServiceImpl implements INursingLevelService
      * @return 护理等级
      */
     @Override
-    public List<NursingLevel> selectNursingLevelList(NursingLevel nursingLevel)
+    public List<NursingLevelVo> selectNursingLevelList(NursingLevel nursingLevel)
     {
         return nursingLevelMapper.selectNursingLevelList(nursingLevel);
     }
 
     /**
      * 新增护理等级
-     * 
+     *
      * @param nursingLevel 护理等级
      * @return 结果
      */
     @Override
     public int insertNursingLevel(NursingLevel nursingLevel)
     {
+        Long userId = SecurityUtils.getUserId();
+        nursingLevel.setId(null);
         nursingLevel.setCreateTime(DateUtils.getNowDate());
+        nursingLevel.setUpdateTime(DateUtils.getNowDate());
+        nursingLevel.setCreateBy(userId.toString());
+        nursingLevel.setUpdateBy(userId.toString());
         return nursingLevelMapper.insertNursingLevel(nursingLevel);
     }
 
     /**
      * 修改护理等级
-     * 
+     *
      * @param nursingLevel 护理等级
      * @return 结果
      */
     @Override
     public int updateNursingLevel(NursingLevel nursingLevel)
     {
+        Long userId = SecurityUtils.getUserId();
         nursingLevel.setUpdateTime(DateUtils.getNowDate());
+        nursingLevel.setUpdateBy(userId.toString());
         return nursingLevelMapper.updateNursingLevel(nursingLevel);
     }
 

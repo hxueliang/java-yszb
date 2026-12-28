@@ -59,12 +59,12 @@ public class NursingLevel extends BaseEntity
         return name;
     }
 
-    public void setPlanId(Long planId) 
+    public void setPlanId(Long planId)
     {
         this.planId = planId;
     }
 
-    public Long getPlanId() 
+    public Long getPlanId()
     {
         return planId;
     }

@@ -16,6 +16,7 @@ import com.yszb.common.annotation.Log;
 import com.yszb.common.core.controller.BaseController;
 import com.yszb.common.core.domain.AjaxResult;
 import com.yszb.common.enums.BusinessType;
+import com.yszb.nursing.controller.vo.NursingLevelVo;
 import com.yszb.nursing.domain.NursingLevel;
 import com.yszb.nursing.service.INursingLevelService;
 import com.yszb.common.utils.poi.ExcelUtil;
@@ -42,8 +43,18 @@ public class NursingLevelController extends BaseController
     public TableDataInfo list(NursingLevel nursingLevel)
     {
         startPage();
-        List<NursingLevel> list = nursingLevelService.selectNursingLevelList(nursingLevel);
+        List<NursingLevelVo> list = nursingLevelService.selectNursingLevelList(nursingLevel);
         return getDataTable(list);
+    }
+
+    /**
+     * 查询所有护理等级
+     */
+    @PreAuthorize("@ss.hasPermi('nursing:level:list')")
+    @GetMapping("/all")
+    public AjaxResult all()
+    {
+        return success(nursingLevelService.selectNursingLevelList(new NursingLevel()));
     }
 
     /**
@@ -54,8 +65,8 @@ public class NursingLevelController extends BaseController
     @PostMapping("/export")
     public void export(HttpServletResponse response, NursingLevel nursingLevel)
     {
-        List<NursingLevel> list = nursingLevelService.selectNursingLevelList(nursingLevel);
-        ExcelUtil<NursingLevel> util = new ExcelUtil<NursingLevel>(NursingLevel.class);
+        List<NursingLevelVo> list = nursingLevelService.selectNursingLevelList(nursingLevel);
+        ExcelUtil<NursingLevelVo> util = new ExcelUtil<NursingLevelVo>(NursingLevelVo.class);
         util.exportExcel(response, list, "护理等级数据");
     }
 
