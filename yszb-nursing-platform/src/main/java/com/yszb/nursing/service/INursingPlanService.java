@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.yszb.nursing.controller.dto.NursingPlanDto;
 import com.yszb.nursing.domain.NursingPlan;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 护理计划Service接口
@@ -35,6 +36,7 @@ public interface INursingPlanService
      * @param nursingPlanDto 护理计划
      * @return 结果
      */
+    @Transactional(rollbackFor = Exception.class)
     public int insertNursingPlan(NursingPlanDto nursingPlanDto);
 
     /**
